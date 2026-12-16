@@ -87,7 +87,7 @@ export default function SavingTips() {
               key={appliance.id}
               className="w-full rounded-xl border bg-white p-4 sm:p-5 shadow-sm"
             >
-              <h2 className="mb-3 text-lg sm:text-xl font-semibold break-words">
+              <h2 className="mb-3 text-lg sm:text-xl font-semibold  break-words">
                 ⚡ {appliance.name}
               </h2>
 

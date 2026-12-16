@@ -62,7 +62,7 @@ export default function Dashboard() {
               className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-lg border bg-white p-3 sm:p-4"
             >
               <div className="min-w-0">
-                <p className="font-medium break-words">
+                <p style={{ color: "#111827" }}className="font-medium break-words">
                   {a.name}
                 </p>
 
