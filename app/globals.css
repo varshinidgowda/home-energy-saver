@@ -24,3 +24,38 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Global Table Fix (Applies to Report, Dashboard, and all other pages) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  color: #18181b; /* Overrides dark-mode white text inside white tables */
+}
+
+thead th {
+  background-color: #f4f4f5;
+  color: #3f3f46;
+  font-weight: 600;
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+tbody td {
+  padding: 14px 16px;
+  color: #18181b;
+  border-bottom: 1px solid #f4f4f5;
+}
+
+tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.bg-white h2,
+.bg-white h3 {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  opacity: 1 !important;
+}
+
