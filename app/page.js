@@ -6,13 +6,16 @@ import { useAppliances } from "@/context/ApplianceContext";
 
 export default function Dashboard() {
   const {
-    appliances,
-    totalUnits,
-    totalCost,
-    topConsumer,
-    monthlyUnits,
-    removeAppliance,
-  } = useAppliances();
+  appliances,
+  totalUnits,
+  totalCost,
+  topConsumer,
+  monthlyUnits,
+  removeAppliance,
+  updateAppliance,
+  loading,
+  error,
+} = useAppliances();
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 py-6 sm:py-8">
@@ -44,6 +47,17 @@ export default function Dashboard() {
           }
         />
       </div>
+      {loading && (
+  <p className="text-gray-500">
+    Loading your appliances...
+  </p>
+)}
+
+{error && (
+  <p className="text-red-500">
+    {error}
+  </p>
+)}
 
       {/* APPLIANCE LIST */}
       <h2 className="mb-3 mt-7 sm:mt-8 text-xl sm:text-2xl font-semibold">
@@ -72,11 +86,46 @@ export default function Dashboard() {
               </div>
 
               <button
-                onClick={() => removeAppliance(a.id)}
-                className="self-start sm:self-center rounded-md px-3 py-2 text-sm text-red-500 hover:bg-red-50"
-              >
-                Remove
-              </button>
+  onClick={async () => {
+    try {
+      await removeAppliance(a.id);
+    } catch (error) {
+      alert("Unable to delete appliance.");
+    }
+  }}
+  className="rounded-md px-3 py-2 text-sm text-red-500 hover:bg-red-50"
+>
+  Remove
+</button>
+<button
+  onClick={async () => {
+    const name = prompt("Enter appliance name:", a.name);
+    if (!name || !name.trim()) return;
+
+    const watts = Number(
+      prompt("Enter watts:", a.watts)
+    );
+
+    if (!Number.isFinite(watts) || watts <= 0) {
+      alert("Enter valid watts.");
+      return;
+    }
+
+    try {
+      await updateAppliance(a.id, {
+        name: name.trim(),
+        watts,
+        quantity: a.quantity || 1,
+        hours: a.hours,
+      });
+    } catch (error) {
+      alert("Unable to update appliance.");
+    }
+  }}
+  className="rounded-md px-3 py-2 text-sm text-blue-600 hover:bg-blue-50"
+>
+  Edit
+</button>
             </li>
           ))}
         </ul>
