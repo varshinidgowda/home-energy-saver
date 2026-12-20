@@ -27,3 +27,19 @@ Open http://localhost:3000
 ## Team
 - Varshini D Gowda
 - Inchara Karanth
+
+## Team Contributions
+
+### Varshini D Gowda
+- Developed the dashboard page and reusable StatCard component.
+- Implemented the Navbar and Footer components.
+- Worked on the Design System and project documentation.
+- Developed the Eco Challenges feature.
+- Contributed to responsive project development and GitHub workflow.
+
+### Inchara Karanth
+- Developed the Add Appliance page and appliance usage calculations.
+- Implemented the Usage Report page.
+- Developed dynamic energy-saving tips.
+- Worked on responsive design and UI improvements.
+- Contributed through GitHub commits and pull requests.
