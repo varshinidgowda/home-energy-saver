@@ -29,34 +29,35 @@ export default function AddAppliance() {
     setMessage("");
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    const watts = Number(formData.watts);
-    const quantity = Number(formData.quantity);
-    const hours = Number(formData.hours);
+  const watts = Number(formData.watts);
+  const quantity = Number(formData.quantity);
+  const hours = Number(formData.hours);
 
-    if (!formData.name.trim()) {
-      setMessage("Please enter an appliance name.");
-      return;
-    }
+  if (!formData.name.trim()) {
+    setMessage("Please enter an appliance name.");
+    return;
+  }
 
-    if (watts <= 0 || !Number.isFinite(watts)) {
-      setMessage("Please enter valid power consumption.");
-      return;
-    }
+  if (watts <= 0 || !Number.isFinite(watts)) {
+    setMessage("Please enter valid power consumption.");
+    return;
+  }
 
-    if (!Number.isInteger(quantity) || quantity <= 0) {
-      setMessage("Quantity must be a positive whole number.");
-      return;
-    }
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    setMessage("Quantity must be a positive whole number.");
+    return;
+  }
 
-    if (!Number.isFinite(hours) || hours <= 0 || hours > 24) {
-      setMessage("Daily usage must be between 0 and 24 hours.");
-      return;
-    }
+  if (!Number.isFinite(hours) || hours <= 0 || hours > 24) {
+    setMessage("Daily usage must be between 0 and 24 hours.");
+    return;
+  }
 
-    addAppliance({
+  try {
+    await addAppliance({
       name: formData.name.trim(),
       watts,
       quantity,
@@ -71,7 +72,11 @@ export default function AddAppliance() {
     });
 
     setMessage("Appliance added successfully!");
-  };
+  } catch (error) {
+    console.error(error);
+    setMessage("Unable to save appliance. Please try again.");
+  }
+};
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 sm:px-6 py-6 sm:py-8">
