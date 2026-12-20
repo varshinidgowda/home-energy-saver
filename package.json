@@ -9,10 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@langchain/google-genai": "^2.3.11",
     "firebase": "^13.5.1",
+    "langchain": "^1.6.13",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
