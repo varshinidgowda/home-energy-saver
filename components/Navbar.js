@@ -12,6 +12,7 @@ const links = [
   { href: "/report", label: "Usage Report" },
   { href: "/tips", label: "Saving Tips" },
   { href: "/challenges", label: "🌱 Eco Challenges" },
+  { href: "/weather", label: "🌤️ Weather" },
 ];
 
 export default function Navbar() {

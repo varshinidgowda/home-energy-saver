@@ -4,6 +4,7 @@ import { ApplianceProvider } from "@/context/ApplianceContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/context/AuthContext";
+import AuthGuard from "@/components/AuthGuard";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,10 +30,12 @@ export default function RootLayout({ children }) {
     <body className="min-h-full flex flex-col">
       <AuthProvider>
         <ApplianceProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </ApplianceProvider>
+  <Navbar />
+  <main className="flex-1">
+    <AuthGuard>{children}</AuthGuard>
+  </main>
+  <Footer />
+</ApplianceProvider>
       </AuthProvider>
     </body>
   </html>
