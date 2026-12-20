@@ -3,9 +3,9 @@ import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 
 export async function POST(request) {
   try {
-    const { message } = await request.json();
+    const { messages } = await request.json();
 
-    if (!message || typeof message !== "string" || !message.trim()) {
+    if (!Array.isArray(messages) || messages.length === 0) {
       return Response.json(
         { error: "Please enter a message." },
         { status: 400 }
@@ -16,6 +16,25 @@ export async function POST(request) {
       return Response.json(
         { error: "Gemini API key is not configured." },
         { status: 500 }
+      );
+    }
+
+    const validMessages = messages
+      .filter(
+        (item) =>
+          ["user", "assistant"].includes(item.role) &&
+          typeof item.content === "string" &&
+          item.content.trim()
+      )
+      .slice(-12);
+
+    if (
+      validMessages.length === 0 ||
+      validMessages[validMessages.length - 1].role !== "user"
+    ) {
+      return Response.json(
+        { error: "Please send a valid message." },
+        { status: 400 }
       );
     }
 
@@ -32,7 +51,10 @@ export async function POST(request) {
         electricity bills. Give practical, simple and accurate advice.
         Do not invent appliance usage or electricity readings.`,
       ],
-      ["human", message],
+      ...validMessages.map((item) => [
+        item.role === "assistant" ? "ai" : "human",
+        item.content,
+      ]),
     ]);
 
     return Response.json({

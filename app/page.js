@@ -1,6 +1,6 @@
 
 "use client";
-
+import Chatbot from "@/components/Chatbot";
 import StatCard from "@/components/StatCard";
 import { useAppliances } from "@/context/ApplianceContext";
 
@@ -130,6 +130,7 @@ export default function Dashboard() {
           ))}
         </ul>
       )}
+      <Chatbot />
     </div>
   );
 }
